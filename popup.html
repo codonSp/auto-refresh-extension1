@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      width: 380px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .subtitle {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+
+    .section {
+      background: #1e293b;
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .section-icon {
+      font-size: 16px;
+    }
+
+    .section-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      font-weight: 500;
+    }
+
+    input[type="text"],
+    input[type="number"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #fff;
+      font-size: 13px;
+      margin-bottom: 12px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus,
+    input[type="number"]:focus {
+      outline: none;
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+
+    input::placeholder {
+      color: #475569;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .input-row > div {
+      flex: 1;
+    }
+
+    .input-row label {
+      white-space: nowrap;
+    }
+
+    .help-text {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: -8px;
+      margin-bottom: 12px;
+      line-height: 1.4;
+    }
+
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .radio-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      background: #0f172a;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid #334155;
+      transition: all 0.2s;
+    }
+
+    .radio-option:hover {
+      border-color: #475569;
+    }
+
+    .radio-option.selected {
+      border-color: #3b82f6;
+      background: rgba(59, 130, 246, 0.1);
+    }
+
+    .radio-option input[type="radio"] {
+      display: none;
+    }
+
+    .radio-circle {
+      width: 18px;
+      height: 18px;
+      border: 2px solid #475569;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .radio-option.selected .radio-circle {
+      border-color: #3b82f6;
+    }
+
+    .radio-circle::after {
+      content: '';
+      width: 8px;
+      height: 8px;
+      background: #3b82f6;
+      border-radius: 50%;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .radio-option.selected .radio-circle::after {
+      opacity: 1;
+    }
+
+    .radio-label {
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .radio-desc {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 0;
+    }
+
+    .toggle-label {
+      font-size: 13px;
+      color: #e2e8f0;
+    }
+
+    .toggle {
+      position: relative;
+      width: 44px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .toggle input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #334155;
+      transition: 0.3s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #fff;
+      transition: 0.3s;
+      border-radius: 50%;
+    }
+
+    input:checked + .slider {
+      background-color: #3b82f6;
+    }
+
+    input:checked + .slider:before {
+      transform: translateX(20px);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+    }
+
+    .btn-danger {
+      background: #dc2626;
+      color: #fff;
+      margin-top: 8px;
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 14px;
+    }
+
+    .status-bar.active {
+      background: rgba(34, 197, 94, 0.15);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #22c55e;
+    }
+
+    .status-bar.inactive {
+      background: rgba(100, 116, 139, 0.15);
+      border: 1px solid rgba(100, 116, 139, 0.3);
+      color: #94a3b8;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .status-bar.active .status-dot {
+      background: #22c55e;
+      animation: pulse 2s infinite;
+    }
+
+    .status-bar.inactive .status-dot {
+      background: #64748b;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.9); }
+    }
+
+    .status-info {
+      flex: 1;
+    }
+
+    .status-text {
+      font-weight: 600;
+    }
+
+    .status-detail {
+      font-size: 11px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .stat-box {
+      flex: 1;
+      text-align: center;
+      padding: 10px 8px;
+      background: #0f172a;
+      border-radius: 8px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 700;
+      color: #3b82f6;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-top: 2px;
+    }
+
+    .log-box {
+      background: #0f172a;
+      border-radius: 8px;
+      padding: 10px;
+      max-height: 120px;
+      overflow-y: auto;
+      font-family: 'Monaco', 'Menlo', 'Consolas', monospace;
+      font-size: 11px;
+    }
+
+    .log-entry {
+      padding: 4px 0;
+      border-bottom: 1px solid #1e293b;
+      display: flex;
+      gap: 8px;
+    }
+
+    .log-entry:last-child {
+      border-bottom: none;
+    }
+
+    .log-time {
+      color: #475569;
+      flex-shrink: 0;
+    }
+
+    .log-msg {
+      color: #94a3b8;
+    }
+
+    .log-msg.success { color: #22c55e; }
+    .log-msg.warning { color: #eab308; }
+    .log-msg.error { color: #ef4444; }
+    .log-msg.info { color: #3b82f6; }
+
+    .next-refresh {
+      font-size: 11px;
+      color: #64748b;
+      text-align: center;
+      margin-top: 8px;
+    }
+
+    .next-refresh span {
+      color: #3b82f6;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <h1>🔄 Auto Refresh Pro</h1>
+  <p class="subtitle">Refresh, click, and monitor with precision</p>
+
+  <div id="statusBar" class="status-bar inactive">
+    <span class="status-dot"></span>
+    <div class="status-info">
+      <div class="status-text" id="statusText">Ready to start</div>
+      <div class="status-detail" id="statusDetail">Configure settings below</div>
+    </div>
+  </div>
+
+  <!-- REFRESH SETTINGS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">⏱️</span>
+      <span class="section-title">Refresh Interval</span>
+    </div>
+    
+    <div class="input-row">
+      <div>
+        <label for="minInterval">Min (seconds)</label>
+        <input type="number" id="minInterval" min="1" max="3600" value="5" placeholder="5">
+      </div>
+      <div>
+        <label for="maxInterval">Max (seconds)</label>
+        <input type="number" id="maxInterval" min="1" max="3600" value="10" placeholder="10">
+      </div>
+    </div>
+    <p class="help-text">Each refresh uses a random interval between min and max to appear more human-like.</p>
+
+    <div class="toggle-row">
+      <span class="toggle-label">Enable auto-refresh</span>
+      <label class="toggle">
+        <input type="checkbox" id="enableRefresh" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- BUTTON CLICK SETTINGS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">👆</span>
+      <span class="section-title">Auto-Click Button</span>
+    </div>
+    
+    <label for="buttonText">Button Text (exact match)</label>
+    <input type="text" id="buttonText" placeholder='e.g., "Add to Cart", "Buy Now", "Submit"'>
+    <p class="help-text">Enter the exact text shown on the button. Leave empty to disable auto-click.</p>
+
+    <div class="toggle-row">
+      <span class="toggle-label">Stop after clicking</span>
+      <label class="toggle">
+        <input type="checkbox" id="stopAfterClick">
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- CONTENT MONITOR SETTINGS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">👁️</span>
+      <span class="section-title">Content Monitor</span>
+    </div>
+    
+    <label for="monitorText">Text to Monitor</label>
+    <input type="text" id="monitorText" placeholder='e.g., "In Stock", "Available", "Sold Out"'>
+    <p class="help-text">Enter exact text to watch for on the page.</p>
+
+    <label style="margin-bottom: 8px;">Notification Mode</label>
+    <div class="radio-group">
+      <label class="radio-option" id="optionFound">
+        <input type="radio" name="notifyMode" value="found" checked>
+        <span class="radio-circle"></span>
+        <div>
+          <div class="radio-label">Notify when text IS found</div>
+          <div class="radio-desc">Alert me when the text appears (e.g., "In Stock")</div>
+        </div>
+      </label>
+      <label class="radio-option" id="optionNotFound">
+        <input type="radio" name="notifyMode" value="notfound">
+        <span class="radio-circle"></span>
+        <div>
+          <div class="radio-label">Notify when text is NOT found</div>
+          <div class="radio-desc">Alert me when the text disappears (e.g., "Sold Out" gone)</div>
+        </div>
+      </label>
+    </div>
+
+    <div class="toggle-row" style="margin-top: 12px;">
+      <span class="toggle-label">Stop when notified</span>
+      <label class="toggle">
+        <input type="checkbox" id="stopOnNotify" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+
+    <div class="toggle-row">
+      <span class="toggle-label">Play sound alert</span>
+      <label class="toggle">
+        <input type="checkbox" id="playSound" checked>
+        <span class="slider"></span>
+      </label>
+    </div>
+  </div>
+
+  <!-- STATS & LOG -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-icon">📊</span>
+      <span class="section-title">Activity</span>
+    </div>
+    
+    <div class="stats-row">
+      <div class="stat-box">
+        <div class="stat-value" id="statRefreshes">0</div>
+        <div class="stat-label">Refreshes</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="statClicks">0</div>
+        <div class="stat-label">Clicks</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-value" id="statNotifications">0</div>
+        <div class="stat-label">Alerts</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 12px;">
+      <label>Recent Log</label>
+      <div class="log-box" id="logBox">
+        <div class="log-entry">
+          <span class="log-time">--:--:--</span>
+          <span class="log-msg">Ready to start monitoring...</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="startBtn" class="btn btn-primary">
+    <span>▶</span> Start Monitoring
+  </button>
+  <button id="stopBtn" class="btn btn-danger" style="display: none;">
+    <span>⏹</span> Stop Monitoring
+  </button>
+  
+  <div class="next-refresh" id="nextRefresh" style="display: none;">
+    Next refresh in <span id="countdown">--</span> seconds
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
